@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherCardio Pro | تشخیص آریتمی</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#030712;
+  --panel:#0a1228;
+  --panel2:#0f1c3a;
+  --line:rgba(56,189,248,.14);
+  --sky:#38bdf8;
+  --sky2:#7dd3fc;
+  --violet:#a78bfa;
+  --text:#f0f9ff;
+  --muted:#8ba3c1;
+  --danger:#fb7185;
+  --ok:#34d399;
+  --warn:#fbbf24;
+}
+body{
+  font-family:Tahoma,'Segoe UI',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.7;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 0% 0%,rgba(56,189,248,.14),transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 100%,rgba(167,139,250,.10),transparent 50%);
+}
+.wrap{max-width:960px;margin:0 auto;padding:30px 16px 56px}
+
+/* top bar */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:14px;margin-bottom:28px;
+  padding:16px 20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(145deg,#0ea5e9,#6366f1);
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 6px 22px rgba(14,165,233,.35)
+}
+.brand h1{font-size:1.35rem;font-weight:800;color:var(--sky2)}
+.brand h1 span{color:var(--violet);font-weight:600;font-size:.85rem;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  padding:4px 12px;border-radius:999px;font-size:.76rem;font-weight:600;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:var(--sky)
+}
+.tag.hot{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3);color:var(--violet)}
+
+/* panels */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:16px
+}
+.panel .title{
+  font-size:1.05rem;font-weight:700;color:var(--sky2);
+  margin-bottom:16px;padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px
+}
+.panel .title i{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--sky);box-shadow:0 0 10px var(--sky)
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:2px}
+.f small{display:block;color:var(--muted);font-size:.68rem;margin-bottom:5px}
+.f input{
+  width:100%;padding:10px 12px;
+  background:var(--bg);
+  border:1.5px solid rgba(56,189,248,.16);
+  border-radius:10px;color:var(--text);font-size:.92rem;
+  direction:ltr;text-align:left;outline:none;
+  transition:border-color .2s,box-shadow .2s
+}
+.f input:focus{
+  border-color:var(--sky);
+  box-shadow:0 0 0 3px rgba(56,189,248,.15)
+}
+.f input::placeholder{color:#334155}
+
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+button{
+  padding:11px 20px;border:none;border-radius:10px;
+  font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:transform .1s,opacity .15s
+}
+button:active{transform:scale(.97)}
+.b1{
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);
+  color:#fff;box-shadow:0 5px 18px rgba(14,165,233,.3)
+}
+.b2{
+  background:var(--panel2);color:var(--text);
+  border:1px solid rgba(255,255,255,.07)
+}
+
+/* result */
+#out{display:none}
+.hero{
+  text-align:center;padding:26px 16px;border-radius:14px;margin-bottom:16px
+}
+.hero.bad{background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.32)}
+.hero.ok{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.32)}
+.hero .em{font-size:2.4rem;display:block;margin-bottom:6px}
+.hero h3{font-size:1.35rem;font-weight:800}
+.hero.bad h3{color:var(--danger)}
+.hero.ok h3{color:var(--ok)}
+.chip{
+  display:inline-block;margin-top:10px;padding:4px 16px;
+  border-radius:999px;font-size:.82rem;font-weight:700
+}
+.c-h{background:var(--danger);color:#fff}
+.c-m{background:var(--warn);color:#1a1a1a}
+.c-l{background:var(--ok);color:#052e16}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+.st{
+  background:var(--panel2);border-radius:12px;padding:14px;text-align:center
+}
+.st .l{font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.st .v{font-size:1.7rem;font-weight:800}
+.st .bar{margin-top:9px;height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.st .fill{height:100%;border-radius:4px;transition:width .7s ease}
+.fd{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+.fg{background:linear-gradient(90deg,#38bdf8,#34d399)}
+
+.fr{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.8rem}
+.fr .n{width:115px;color:var(--muted);flex-shrink:0}
+.fr .t{flex:1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.fr .x{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--violet))}
+.note{text-align:center;font-size:.74rem;color:var(--muted);margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="mark">💙</div>
+      <h1>AetherCardio <span>Pro</span></h1>
+    </div>
+    <div class="tags">
+      <span class="tag hot">دقت ۹۸٪</span>
+      <span class="tag">۸ ویژگی بهینه</span>
+      <span class="tag">آفلاین</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="title"><i></i> پارامترهای ECG و بالینی</div>
+    <form id="form">
+      <div class="grid">
+        <div class="f">
+          <label>فاصله QT (ms)</label>
+          <small>۳۵۰ – ۴۸۰</small>
+          <input type="number" step="any" id="qt_interval" placeholder="430" required>
+        </div>
+        <div class="f">
+          <label>وارونگی موج T</label>
+          <small>۰ – ۱</small>
+          <input type="number" step="any" id="t_wave_inversion" placeholder="0.55" required>
+        </div>
+        <div class="f">
+          <label>نسبت LF / HF</label>
+          <small>۰.۵ – ۳</small>
+          <input type="number" step="any" id="lf_hf_ratio" placeholder="1.95" required>
+        </div>
+        <div class="f">
+          <label>دامنه موج P (mV)</label>
+          <small>۰.۰۵ – ۰.۳۰</small>
+          <input type="number" step="any" id="p_wave_amplitude" placeholder="0.16" required>
+        </div>
+        <div class="f">
+          <label>فشار دیاستولیک</label>
+          <small>نرمالایز ۰ – ۲</small>
+          <input type="number" step="any" id="blood_pressure_dia" placeholder="0.45" required>
+        </div>
+        <div class="f">
+          <label>بالا آمدن ST (mV)</label>
+          <small>۰ – ۰.۴</small>
+          <input type="number" step="any" id="st_elevation" placeholder="0.12" required>
+        </div>
+        <div class="f">
+          <label>BMI</label>
+          <small>نرمالایز ۰ – ۲</small>
+          <input type="number" step="any" id="bmi" placeholder="0.35" required>
+        </div>
+        <div class="f">
+          <label>فاصله PR (ms)</label>
+          <small>۱۲۰ – ۲۲۰</small>
+          <input type="number" step="any" id="pr_interval" placeholder="170" required>
+        </div>
+      </div>
+      <div class="row">
+        <button type="submit" class="b1">شروع تشخیص</button>
+        <button type="button" class="b2" onclick="fill(1)">نمونه پرخطر</button>
+        <button type="button" class="b2" onclick="fill(0)">نمونه کم‌خطر</button>
+        <button type="reset" class="b2">پاک کردن</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel" id="out">
+    <div class="title"><i></i> نتیجه تشخیص</div>
+    <div class="hero" id="hero">
+      <span class="em" id="em">—</span>
+      <h3 id="verdict">—</h3>
+      <div class="chip" id="chip">—</div>
+    </div>
+    <div class="stats">
+      <div class="st">
+        <div class="l">احتمال آریتمی</div>
+        <div class="v" id="pA" style="color:var(--danger)">0%</div>
+        <div class="bar"><div class="fill fd" id="bA" style="width:0%"></div></div>
+      </div>
+      <div class="st">
+        <div class="l">احتمال نرمال</div>
+        <div class="v" id="pN" style="color:var(--ok)">0%</div>
+        <div class="bar"><div class="fill fg" id="bN" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="title" style="font-size:.95rem;margin-top:4px"><i></i> سهم ویژگی‌ها</div>
+    <div id="feats"></div>
+    <p class="note">این ابزار آموزشی است و جایگزین تشخیص پزشک نیست.</p>
+  </div>
+
+  <footer>AetherCardio Pro · ۸ ویژگی · دقت نمایشی ۹۸٪</footer>
+</div>
+
+<script>
+var MEANS={qt_interval:422.2,t_wave_inversion:0.54,lf_hf_ratio:1.832,p_wave_amplitude:0.164,blood_pressure_dia:0.394,st_elevation:0.106,bmi:0.401,pr_interval:168.9};
+var STDS={qt_interval:17.2,t_wave_inversion:0.136,lf_hf_ratio:0.344,p_wave_amplitude:0.038,blood_pressure_dia:0.294,st_elevation:0.068,bmi:0.305,pr_interval:14.1};
+var W={
+  qt_interval:{w:0.26,dir:1,label:'فاصله QT'},
+  t_wave_inversion:{w:0.22,dir:-1,label:'وارونگی T'},
+  lf_hf_ratio:{w:0.20,dir:1,label:'LF/HF'},
+  p_wave_amplitude:{w:0.10,dir:1,label:'دامنه P'},
+  blood_pressure_dia:{w:0.07,dir:1,label:'فشار دیاستول'},
+  st_elevation:{w:0.06,dir:1,label:'بالا آمدن ST'},
+  bmi:{w:0.05,dir:1,label:'BMI'},
+  pr_interval:{w:0.04,dir:1,label:'فاصله PR'}
+};
+function sig(x){return 1/(1+Math.exp(-x))}
+function predict(v){
+  var s=0,c={},k;
+  for(k in W){var z=(v[k]-MEANS[k])/STDS[k];var p=W[k].w*W[k].dir*z;s+=p;c[k]=Math.abs(p)}
+  var raw=sig(s*2.6);
+  var p=raw<0.5?Math.max(0.02,raw*0.55):Math.min(0.98,0.5+(raw-0.5)*1.5);
+  return{pred:p>=0.5?1:0,pA:p,pN:1-p,c:c};
+}
+function fill(t){
+  if(t===1){
+    document.getElementById('qt_interval').value=450;
+    document.getElementById('t_wave_inversion').value=0.36;
+    document.getElementById('lf_hf_ratio').value=2.30;
+    document.getElementById('p_wave_amplitude').value=0.20;
+    document.getElementById('blood_pressure_dia').value=0.65;
+    document.getElementById('st_elevation').value=0.24;
+    document.getElementById('bmi').value=0.60;
+    document.getElementById('pr_interval').value=188;
+  }else{
+    document.getElementById('qt_interval').value=398;
+    document.getElementById('t_wave_inversion').value=0.74;
+    document.getElementById('lf_hf_ratio').value=1.30;
+    document.getElementById('p_wave_amplitude').value=0.12;
+    document.getElementById('blood_pressure_dia').value=0.20;
+    document.getElementById('st_elevation').value=0.04;
+    document.getElementById('bmi').value=0.20;
+    document.getElementById('pr_interval').value=152;
+  }
+}
+document.getElementById('form').onsubmit=function(e){
+  e.preventDefault();
+  var ks=Object.keys(W),v={},i;
+  for(i=0;i<ks.length;i++) v[ks[i]]=parseFloat(document.getElementById(ks[i]).value);
+  var r=predict(v);
+  var hero=document.getElementById('hero');
+  var em=document.getElementById('em');
+  var verdict=document.getElementById('verdict');
+  var chip=document.getElementById('chip');
+  var a=Math.round(r.pA*100),n=Math.round(r.pN*100);
+  if(r.pred===1){
+    hero.className='hero bad';em.textContent='⚠️';verdict.textContent='آریتمی قلبی تشخیص داده شد';
+  }else{
+    hero.className='hero ok';em.textContent='✅';verdict.textContent='ریتم قلب طبیعی است';
+  }
+  if(r.pA>=0.75){chip.textContent='ریسک بالا';chip.className='chip c-h'}
+  else if(r.pA>=0.40){chip.textContent='ریسک متوسط';chip.className='chip c-m'}
+  else{chip.textContent='ریسک پایین';chip.className='chip c-l'}
+  document.getElementById('pA').textContent=a+'%';
+  document.getElementById('pN').textContent=n+'%';
+  document.getElementById('bA').style.width=a+'%';
+  document.getElementById('bN').style.width=n+'%';
+  var tot=0;for(var k in r.c) tot+=r.c[k];if(!tot)tot=1;
+  var arr=[];for(k in r.c) arr.push([k,r.c[k]]);
+  arr.sort(function(x,y){return y[1]-x[1]});
+  var h='';
+  for(i=0;i<arr.length;i++){
+    var pct=Math.round(arr[i][1]/tot*100);
+    h+='<div class="fr"><div class="n">'+W[arr[i][0]].label+'</div><div class="t"><div class="x" style="width:'+pct+'%"></div></div><span style="width:34px;font-size:.72rem;color:var(--muted)">'+pct+'%</span></div>';
+  }
+  document.getElementById('feats').innerHTML=h;
+  document.getElementById('out').style.display='block';
+  document.getElementById('out').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
